@@ -1,0 +1,128 @@
+<!--begin::App Content Header-->
+<div class="app-content-header">
+    <!--begin::Container-->
+    <div class="container-fluid">
+        <!--begin::Row-->
+        <div class="row">
+            <div class="col-sm-6">
+                <h3 class="mb-0">User</h3>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">User</li>
+                </ol>
+            </div>
+        </div>
+        <!--end::Row-->
+    </div>
+    <!--end::Container-->
+</div>
+<div class="app-content">
+    <!--begin::Container-->
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-9">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                    <i class="bi bi-plus-lg"></i>
+                </button>
+            </div>
+            <div class="col-3">
+                <div class="mb-3 position-relative"><input type="text" class="form-control" id="floatingInput"
+                        placeholder="Search">
+                    <i class="bi bi-search position-absolute top-50 end-0 translate-middle-y me-3 text-muted"></i>
+                </div>
+            </div>
+
+            <div class="col-12 ps-3 pe-3">
+                <table class="table text-center table-hover ">
+                    <thead>
+                        <tr class="table-primary">
+                            <th scope="col">#</th>
+                            <th scope="col">Username</th>
+                            <th scope="col">Password</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">At</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (item of lsUser; track $index) {
+                        @if ( $index%2==0) {
+                        <tr class="table-secondary">
+                            <th scope="row">{{item.userid}}</th>
+                            <td>{{item.username}}</td>
+                            <!-- <td>{{item.pass}}</td> -->
+                            <td>*****</td>
+                            <td>{{item.email}}</td>
+                            <td>{{item.createdAt}}</td>
+                            <td>
+                                <button class="btn btn-primary me-1  btn-sm">
+                                    <i class="bi bi-pencil-square"></i>Edit
+                                </button>
+                                <button class="btn btn-danger  btn-sm">
+                                    <i class="bi bi-trash"></i>Del
+                                </button>
+                            </td>
+                        </tr>
+                        }@else {
+                        <tr class="table-info">
+                            <th scope="row">{{item.userid}}</th>
+                            <td>{{item.username}}</td>
+                            <!-- <td>{{item.pass}}</td> -->
+                            <td>*****</td>
+                            <td>{{item.email}}</td>
+                            <td>{{item.createdAt}}</td>
+                            <td>
+                                <button class="btn btn-primary me-1  btn-sm">
+                                    <i class="bi bi-pencil-square"></i>Edit
+                                </button>
+                                <button class="btn btn-danger  btn-sm">
+                                    <i class="bi bi-trash"></i>Del
+                                </button>
+                            </td>
+                        </tr>
+                        }
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+    <!--end::Container-->
+</div>
+<!--end::App Content-->
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">User Form</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="text" class="form-control" #txtTitle placeholder="Input Password">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">email</label>
+                    <input type="text" class="form-control" #txtRemark placeholder="Input email">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">UserType</label>
+                    <select class="text" class="form-control" aria-label="Default select example">
+                        <option value="1">Manager</option>
+                        <option value="2">Staff</option>
+                        <option value="3">Edit</option>
+                        <option selected value="3">User</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>

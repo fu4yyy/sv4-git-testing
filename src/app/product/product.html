@@ -1,0 +1,141 @@
+<!--begin::App Content Header-->
+<div class="app-content-header">
+    <!--begin::Container-->
+    <div class="container-fluid">
+        <!--begin::Row-->
+        <div class="row">
+            <div class="col-sm-6">
+                <h3 class="mb-0">Product</h3>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Product</li>
+                </ol>
+            </div>
+        </div>
+        <!--end::Row-->
+    </div>
+    <!--end::Container-->
+</div>
+<div class="app-content">
+    <!--begin::Container-->
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-9">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                    <i class="bi bi-plus-lg"></i>
+                </button>
+            </div>
+            <div class="col-3">
+                <div class="mb-3 position-relative"><input type="text" class="form-control" id="floatingInput"
+                        placeholder="Search">
+                    <i class="bi bi-search position-absolute top-50 end-0 translate-middle-y me-3 text-muted"></i>
+                </div>
+            </div>
+
+            <div class="col-12 ps-3 pe-3">
+                <table class="table text-center table-hover">
+                    <thead>
+                        <tr class="table-primary">
+                            <th scope="col">#</th>
+                            <th scope="col">Item</th>
+                            <th scope="col">Qty</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Discount</th>
+                            <th scope="col">CategoryId</th>
+                            <th scope="col">At</th>
+                            <th scope="col">Total</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (item of lsProduct; track $index) {
+                        @if ( $index%2==0) {
+                        <tr class="table-info">
+                            <th scope="row">{{item.productid}}</th>
+                            <td>{{item.item}}</td>
+                            <td>{{item.qty}}</td>
+                            <td>{{item.price}}</td>
+                            <td>{{item.discount}}</td>
+                            <td>{{item.categoryid}}</td>
+                            <td>{{item.createdAt}}</td>
+                            <td>{{(item.qty*item.price)-(item.qty*item.price*(item.discount/100))}}</td>
+
+                            <!-- <td><img src={{item.Image}} class="user-image rounded-circle shadow" 
+                                alt="User Image" style="width:40px; height: 40px; border-radius: 50%; object-fit: cover;"></td> -->
+                            <td>
+                                <button class="btn btn-primary me-1  btn-sm">
+                                    <i class="bi bi-pencil-square"></i>Edit
+                                </button>
+                                <button class="btn btn-danger  btn-sm">
+                                    <i class="bi bi-trash"></i>Del
+                                </button>
+                            </td>
+                        </tr>
+                        }@else {
+                        <tr class="table-danger">
+                            <th scope="row">{{item.productid}}</th>
+                            <td>{{item.item}}</td>
+                            <td>{{item.qty}}</td>
+                            <td>{{item.price}}</td>
+                            <td>{{item.discount}}</td>
+                            <td>{{item.categoryid}}</td>
+                            <td>{{item.createdAt}}</td>
+                            <td>{{(item.qty*item.price)-(item.qty*item.price*(item.discount/100))}}</td>
+
+                            <!-- <td><img src={{item.Image}} class="user-image rounded-circle shadow" 
+                                alt="User Image" style="width:40px; height: 40px; border-radius: 50%; object-fit: cover;"></td> -->
+                            <td>
+                                <button class="btn btn-primary me-1  btn-sm">
+                                    <i class="bi bi-pencil-square"></i>Edit
+                                </button>
+                                <button class="btn btn-danger  btn-sm">
+                                    <i class="bi bi-trash"></i>Del
+                                </button>
+                            </td>
+                        </tr>
+                        }
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+    <!--end::Container-->
+</div>
+<!--end::App Content-->
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Model</label>
+                    <input type="text" class="form-control" #txtTitle placeholder="Input Model">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Size</label>
+                    <input type="text" class="form-control" #txtRemark placeholder="Input Size">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+                    <input type="text" class="form-control" #txtRemark placeholder="Input Category">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Image</label>
+                    <input type="text" class="form-control" #txtRemark placeholder="Edit Image">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
